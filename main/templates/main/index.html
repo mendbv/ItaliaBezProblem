@@ -2,27 +2,19 @@
 {% load static %}
 {% load i18n %}
 
-{% block content %}
-    <section class="hero-section">
-        {% if company_info.homepage_video %}
-            <video autoplay loop muted playsinline class="homepage-video">
-                <source src="{{ company_info.homepage_video.url }}" type="video/mp4">
-                {% translate "Your browser does not support the video tag." %}
-            </video>
-        {% else %}
-            <img src="{% static 'img/hero-placeholder.jpg' %}" alt="Hero Image" class="hero-image">
-        {% endif %}
-        <div class="hero-overlay">
-            <div class="hero-text-container">
-                <div class="hero-logo-container">
-                    <img src="{% static 'img/icon_notext.png' %}" alt="Italia Bez Problem Logo">
-                </div>
-                <h1>{{ company_info.name }}</h1>
-                <h2>{{ company_info.slogan }}</h2>
-                <p class="clients-count-text">{% translate "Over" %} {{ company_info.clients_count }} {% translate "satisfied clients" %}</p>
+<section class="hero-section">
+    <img src="{% static 'img/hero-placeholder.jpg' %}" alt="Hero Image" class="hero-image">
+    <div class="hero-overlay">
+        <div class="hero-text-container">
+            <div class="hero-logo-container">
+                <img src="{% static 'img/icon_notext.png' %}" alt="Italia Bez Problem Logo">
             </div>
+            <h1>{{ company_info.name }}</h1>
+            <h2>{{ company_info.slogan }}</h2>
+            <p class="clients-count-text">{% translate "Over" %} {{ company_info.clients_count }} {% translate "satisfied clients" %}</p>
         </div>
-    </section>
+    </div>
+</section>
 
     <section class="why-choose-us">
         <div class="container">
