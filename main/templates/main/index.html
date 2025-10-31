@@ -2,19 +2,20 @@
 {% load static %}
 {% load i18n %}
 
-<section class="hero-section">
-    <img src="{% static 'img/hero-placeholder.jpg' %}" alt="Hero Image" class="hero-image">
-    <div class="hero-overlay">
-        <div class="hero-text-container">
-            <div class="hero-logo-container">
-                <img src="{% static 'img/icon_notext.png' %}" alt="Italia Bez Problem Logo">
+{% block content %}
+    <section class="hero-section">
+        <img src="{% static 'img/hero-placeholder.jpg' %}" alt="Hero Image" class="hero-image">
+        <div class="hero-overlay">
+            <div class="hero-text-container">
+                <div class="hero-logo-container">
+                    <img src="{% static 'img/icon_notext.png' %}" alt="Italia Bez Problem Logo">
+                </div>
+                <h1>{{ company_info.name }}</h1>
+                <h2>{{ company_info.slogan }}</h2>
+                <p class="clients-count-text">{% translate "Over" %} {{ company_info.clients_count }} {% translate "satisfied clients" %}</p>
             </div>
-            <h1>{{ company_info.name }}</h1>
-            <h2>{{ company_info.slogan }}</h2>
-            <p class="clients-count-text">{% translate "Over" %} {{ company_info.clients_count }} {% translate "satisfied clients" %}</p>
         </div>
-    </div>
-</section>
+    </section>
 
     <section class="why-choose-us">
         <div class="container">
@@ -95,5 +96,4 @@
             <a href="{% url 'contact' %}" class="btn">{% translate "Contact Us" %}</a>
         </div>
     </section>
-
 {% endblock %}
