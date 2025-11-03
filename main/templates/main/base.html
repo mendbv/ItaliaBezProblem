@@ -8,50 +8,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% translate "Italia Bez Problem" %}</title>
 
-    {% compress css %}
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
-    {# <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> #}
-    {% endcompress %}
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="header">
-        <div class="container header-content">
-            <a href="{% url 'home' %}" class="logo">
-                <img src="{% static 'img/logo_full.png' %}" alt="Italia Bez Problem Logo">
-            </a>
-            <nav class="main-nav">
-                <ul class="nav-list">
-                    <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
-                    <li><a href="{% url 'mission_vision' %}">{% translate "Mission & Vision" %}</a></li>
-                    <li><a href="{% url 'services' %}">{% translate "Services" %}</a></li>
-                    <li><a href="{% url 'about_us' %}">{% translate "About Us" %}</a></li>
-                    <li><a href="{% url 'team' %}">{% translate "Our Team" %}</a></li>
-                    <li><a href="{% url 'contact' %}">{% translate "Contact" %}</a></li>
-                </ul>
-                <div class="language-switcher">
-                    <form action="{% url 'set_language' %}" method="post">
-                        {% csrf_token %}
-                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
-                        <select name="language" onchange="this.form.submit()" class="dropbtn">
-                            {% get_current_language as CURRENT_LANGUAGE %}
-                            {% get_available_languages as AVAILABLE_LANGUAGES %}
-                            {% for lang_code, lang_name in AVAILABLE_LANGUAGES %}
-                                <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
-                                    {{ lang_code|upper }}
-                                </option>
-                            {% endfor %}
-                        </select>
-                    </form>
-                </div>
-                <button class="hamburger-menu" aria-label="Toggle navigation">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </nav>
+        <div class="container">
+            <div class="header-content">
+                <a href="{% url 'home' %}" class="logo">
+                    <img src="{% static 'img/logo_full.png' %}" alt="Italia Bez Problem Logo">
+                </a>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+                        <li><a href="{% url 'mission_vision' %}">{% translate "Mission & Vision" %}</a></li>
+                        <li><a href="{% url 'services' %}">{% translate "Services" %}</a></li>
+                        <li><a href="{% url 'about_us' %}">{% translate "About Us" %}</a></li>
+                        <li><a href="{% url 'team' %}">{% translate "Our Team" %}</a></li>
+                        <li><a href="{% url 'contact' %}">{% translate "Contact" %}</a></li>
+                    </ul>
+                    <div class="language-switcher">
+                        <form action="{% url 'set_language' %}" method="post">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                            <select name="language" onchange="this.form.submit()" class="dropbtn">
+                                {% get_current_language as CURRENT_LANGUAGE %}
+                                {% get_available_languages as AVAILABLE_LANGUAGES %}
+                                {% for lang_code, lang_name in AVAILABLE_LANGUAGES %}
+                                    <option value="{{ lang_code }}" {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}>
+                                        {{ lang_code|upper }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </div>
+                    <button class="hamburger-menu" aria-label="Toggle navigation">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </nav>
+            </div>
         </div>
     </header>
 
